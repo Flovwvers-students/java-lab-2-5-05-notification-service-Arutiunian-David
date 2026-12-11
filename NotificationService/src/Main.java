@@ -32,5 +32,11 @@ public class Main {
         channels2.add(new PushChannel());
 
         service.broadcast(users, notification2, channels2);
+
+        System.out.println("\n--- ТРЕТИЙ ЗАПУСК (Проверка контактов из пробелов) ---");
+        List<String> allChannels = List.of("Email", "SMS", "Push");
+        User blankContactUser = new User(" ", "Виктор", " ", " ", allChannels);
+
+        service.broadcast(List.of(blankContactUser), notification2, channels2);
     }
 }
